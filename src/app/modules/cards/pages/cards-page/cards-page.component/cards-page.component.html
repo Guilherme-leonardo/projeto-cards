@@ -1,0 +1,35 @@
+<div class="page-container">    
+  <app-navbar
+    [searchControl]="search"
+    [order]="order()"
+    (orderChange)="onChangeOrder($event)">
+  </app-navbar>
+
+  <section class="grid">
+    <!-- Loading skeleton -->
+    <ng-container *ngIf="isLoading() && items().length === 0">
+      <div class="card-skeleton" *ngFor="let s of [].constructor(8)"></div>
+    </ng-container>
+
+    <!-- Cards com paginação -->
+    <mat-card class="card" *ngFor="let c of paginatedItems">
+      <img [src]="c.imageUrl" alt="{{c.title}}" loading="lazy" />
+      <mat-card-title>{{ c.title }}</mat-card-title>
+      <mat-card-content>{{ c.description }}</mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Paginação -->
+  <div class="pagination">
+    <button mat-button (click)="onPrevPage()" [disabled]="page() === 1">
+      ← Anterior
+    </button>
+    <span>Página {{ page() }}</span>
+    <button mat-button (click)="onNextPage()" [disabled]="page() * pageSize >= items().length">
+      Próxima →
+    </button>
+  </div>
+</div>
+
+<!-- Erro -->
+<div class="error" *ngIf="error()">{{ error() }}</div>

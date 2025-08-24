@@ -1,0 +1,31 @@
+
+
+  .toolbar {
+  display: flex;
+  flex-direction: column; // organiza os itens verticalmente
+  gap: 20px;
+  align-items: stretch;   // faz os filh3os ocuparem 100% da largura
+  padding: 50px;
+  }
+  .container-top {
+    display: flex;
+    flex-direction: column;
+    padding: ;
+    gap: 1rem;            // espaço entre o título e os forms
+    width: 100%;          // garante que ocupe toda a largura da toolbar
+  }
+
+  .container-forms {
+    display: flex;
+    width: 100%;           // ocupa toda a largura da section
+    gap: 1rem;             // espaço entre search e order
+  }
+
+  .search {
+    flex: 1;               // search ocupa todo o espaço disponível
+  }
+
+  .order {
+    width: 200px;          // select com largura fixa
+  }
+

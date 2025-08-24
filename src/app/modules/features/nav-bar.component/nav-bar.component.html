@@ -1,0 +1,20 @@
+<section class="toolbar">
+  <div class="container-top">
+    <h1>Filmes mais lucrativos</h1>
+    <div class="container-forms">
+      <mat-form-field appearance="outline" class="search">
+        <mat-label>Buscar</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="Título ou descrição" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="order">
+        <mat-label>Ordenar</mat-label>
+        <mat-select [value]="order" (selectionChange)="onOrderChange($event.value)">
+          <mat-option value="newest">Mais recentes</mat-option>
+          <mat-option value="az">A → Z</mat-option>
+          <mat-option value="za">Z → A</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+</section>
